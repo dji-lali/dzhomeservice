@@ -11,7 +11,9 @@ import Profile from './pages/Profile'
 import EditJob from './pages/EditJob'
 import MyJobs from './pages/MyJobs'
 import MyApplications from './pages/MyApplications'
-
+import EditProfile from './pages/EditProfile'
+import WorkerProfile from './pages/WorkerProfile'
+import UserProfile from './pages/UserProfile'
 function App() {
   return (
     <AuthProvider>
@@ -48,6 +50,9 @@ function AppContent() {
             <Route path="/jobs/:id/edit" element={session ? <EditJob /> : <Navigate to="/login" />} />
             <Route path="/my-jobs" element={session ? <MyJobs /> : <Navigate to="/login" />} />
             <Route path="/my-applications" element={session ? <MyApplications /> : <Navigate to="/login" />} />
+            <Route path="/edit-profile" element={session ? <EditProfile /> : <Navigate to="/login" />} />
+            <Route path="/worker/:id" element={<WorkerProfile />} />
+            <Route path="/user/:id" element={<UserProfile />} />
           </Routes>
         </main>
       </div>

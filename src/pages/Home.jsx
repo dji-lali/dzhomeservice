@@ -182,7 +182,9 @@ export default function Home() {
                   <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-medium">
                     {job.client?.full_name?.[0]?.toUpperCase() || '?'}
                   </div>
-                  <span>{job.client?.full_name || 'Unknown'}</span>
+                  <Link to={`/user/${job.client_id}`} className="text-primary-500 hover:underline">
+                    {job.client?.full_name || 'Client'}
+                  </Link>
                 </div>
               </Link>
             ))}

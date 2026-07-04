@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext'
 
 export default function Profile() {
@@ -16,6 +17,22 @@ export default function Profile() {
         <span className="inline-block mt-2 bg-gray-100 text-gray-700 text-xs px-2.5 py-0.5 rounded-full">
           {profile?.role === 'worker' ? 'Worker' : 'Client'}
         </span>
+
+        {profile?.role === 'worker' && (
+          <div className="mt-4 text-sm text-gray-700 space-y-1">
+            {profile.skills && <p><strong>Skills:</strong> {profile.skills}</p>}
+            {profile.region && <p><strong>Region:</strong> {profile.region}</p>}
+            {profile.bio && <p className="mt-2 italic">{profile.bio}</p>}
+            {profile.phone && <p><strong>Phone:</strong> {profile.phone}</p>}
+          </div>
+        )}
+
+        <Link
+          to="/edit-profile"
+          className="mt-4 inline-block bg-primary-500 hover:bg-primary-600 text-white px-5 py-2 rounded-xl text-sm font-medium transition"
+        >
+          Edit Profile
+        </Link>
       </div>
     </div>
   )

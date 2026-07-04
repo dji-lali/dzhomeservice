@@ -249,7 +249,11 @@ export default function JobDetail() {
           )}
         </div>
         <div className="flex items-center gap-2 mt-2 text-gray-500 text-sm">
-          <span>Posted by {job.client?.full_name || 'Unknown'}</span>
+          <span>Posted by{' '}
+          <Link to={`/user/${job.client_id}`} className="text-primary-500 hover:underline">
+            {job.client?.full_name || 'Client'}
+          </Link>
+        </span>
           <span>•</span>
           <span>{new Date(job.created_at).toLocaleDateString()}</span>
         </div>
@@ -314,12 +318,18 @@ export default function JobDetail() {
               {applications.map((app) => (
                 <div key={app.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm font-bold">
-                      {app.worker?.full_name?.[0]?.toUpperCase() || '?'}
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">{app.worker?.full_name || 'Worker'}</p>
-                      <p className="text-xs text-gray-500">{app.message}</p>
+                   <div className="flex items-center gap-3">
+                      <Link to={`/worker/${app.worker_id}`}>
+                        <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm font-bold">
+                          {app.worker?.full_name?.[0]?.toUpperCase() || '?'}
+                        </div>
+                      </Link>
+                      <div>
+                        <Link to={`/worker/${app.worker_id}`} className="text-sm font-medium text-primary-500 hover:underline">
+                          {app.worker?.full_name || 'Worker'}
+                        </Link>
+                        <p className="text-xs text-gray-500">{app.message}</p>
+                      </div>
                     </div>
                   </div>
                   {app.status === 'pending' && (
